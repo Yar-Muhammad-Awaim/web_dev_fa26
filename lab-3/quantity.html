@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantity</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <nav>
+      <a href="quantity.html">Quantity</a>
+      <a href="search.html">Search</a>
+      <a href="email.html">Email</a>
+    </nav>
+    <main>
+      <h1>Quantity</h1>
+      <p>Pride and Prejudice</p>
+      <button id="minus" aria-label="Decrease">−</button>
+      <output>1</output>
+      <button id="plus" aria-label="Increase">+</button>
+      <script>
+        let quantity = 1;
+        const result = document.querySelector("output");
+        document.querySelector("#plus").onclick = () => {
+          quantity++;
+          result.textContent = quantity;
+        };
+        document.querySelector("#minus").onclick = () => {
+          if (quantity > 1) quantity--;
+          result.textContent = quantity;
+        };
+      </script>
+    </main>
+  </body>
+</html>

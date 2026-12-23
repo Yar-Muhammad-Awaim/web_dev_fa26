@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email address</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <nav>
+      <a href="quantity.html">Quantity</a>
+      <a href="search.html">Search</a>
+      <a href="email.html">Email</a>
+    </nav>
+    <main>
+      <h1>Email address</h1>
+      <input type="email" aria-label="Email address" placeholder="name@example.com" />
+      <p role="status"></p>
+      <script>
+        const email = document.querySelector("input");
+        const message = document.querySelector("p");
+        email.oninput = () => {
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+          message.style.color = valid ? "green" : "firebrick";
+          message.textContent = valid ? "✓ Valid email" : "Enter a valid email address.";
+        };
+      </script>
+    </main>
+  </body>
+</html>

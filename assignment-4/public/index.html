@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic books, new discoveries — Book Corner</title>
+    <link rel="stylesheet" href="tailwind.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="top-note">A good book. A quiet corner. A little time for yourself.</div>
+    <header class="site-header">
+      <div class="page mx-auto px-3 site-nav flex flex-wrap items-center justify-between">
+        <a class="brand" href="index.html">
+          Book Corner
+          <span>YOUR NEIGHBOURHOOD BOOKSHELF</span>
+        </a>
+        <button
+          id="menu-button"
+          class="md:hidden"
+          aria-expanded="false"
+          aria-controls="main-menu"
+        >
+          Menu
+        </button>
+        <nav class="menu-panel" id="main-menu" aria-label="Main navigation">
+          <ul class="flex flex-col md:flex-row">
+            <li>
+              <a class="menu-link block px-2 py-2" href="index.html">Home</a>
+            </li>
+            <li>
+              <a class="menu-link block px-2 py-2" href="index.html#books">Books</a>
+            </li>
+            <li>
+              <a class="menu-link block px-2 py-2" href="index.html#categories">Categories</a>
+            </li>
+            <li>
+              <a class="menu-link block px-2 py-2" href="#contact">Contact</a>
+            </li>
+            <li>
+              <a id="account" class="menu-link block px-2 py-2" href="login.html">Log in</a>
+            </li>
+          </ul>
+        </nav>
+        <a class="cart" href="cart.html">
+          Cart
+          <span id="count" aria-live="polite">0</span>
+        </a>
+      </div>
+    </header>
+    <main class="page mx-auto px-3">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">FOR THE LOVE OF READING</p>
+          <h1 id="hero-title">
+            Your next chapter
+            <br />
+            starts here.
+          </h1>
+          <p>
+            Old favourites, curious adventures and timeless stories.
+            <br class="hidden md:block" />
+            Find a little space on your shelf for something good.
+          </p>
+          <a class="button button-solid inline-block" href="#books">
+            Browse the collection &rarr;
+          </a>
+        </div>
+        <div class="hero-books" aria-hidden="true">
+          <img src="images/pride-prejudice.jpg" alt="" width="180" height="260" />
+          <img src="images/treasure-island.jpg" alt="" width="180" height="260" />
+        </div>
+      </section>
+      <section class="category-strip" id="categories" aria-label="Book categories">
+        <h2>On our shelves</h2>
+        <ul>
+          <li>Fiction</li>
+          <li>Mystery</li>
+          <li>Adventure</li>
+          <li>Children’s books</li>
+        </ul>
+      </section>
+      <section id="books" aria-labelledby="books-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK YOUR NEXT READ</p>
+            <h2 id="books-title">The classics shelf</h2>
+          </div>
+          <p id="size"></p>
+        </div>
+        <div id="grid"></div>
+      </section>
+      <p role="status" id="message"></p>
+    </main>
+    <footer id="contact">
+      <div class="page mx-auto px-3">
+        <div class="grid grid-cols-12 gap-6">
+          <div class="col-span-12 md:col-span-6">
+            <h2 class="footer-brand">Book Corner</h2>
+            <p>A small collection of stories worth making time for.</p>
+            <p>A student storefront built for Web Technologies.</p>
+          </div>
+          <div class="col-span-6 md:col-span-3">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#books">All books</a></li>
+              <li><a href="index.html#categories">Categories</a></li>
+            </ul>
+          </div>
+          <div class="col-span-6 md:col-span-3">
+            <h2>Get in touch</h2>
+            <ul>
+              <li><a href="mailto:yarmuhammadawaim@gmail.com">Email us</a></li>
+            </ul>
+            <p class="text-sm">Coursework demo · No real deliveries.</p>
+          </div>
+        </div>
+        <p class="copyright">&copy; 2026 Book Corner · CSC336 Assignment 4</p>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="books.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book Corner | Products</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font: 1rem Arial;
+        color: #294b3b;
+        background: #faf9f3;
+        margin: 10vh auto;
+        max-width: 32rem;
+        padding: 1rem;
+      }
+      h1 {
+        font: 2.2rem Georgia;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #ccd4cb;
+      }
+      ul {
+        padding: 0;
+      }
+      a {
+        color: inherit;
+      }
+      strong {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Book Corner</h1>
+    <a href="/api/products">View raw JSON</a>
+    <ul></ul>
+    <script>
+      async function loadProducts() {
+        const list = document.querySelector("ul");
+        try {
+          const response = await fetch("/api/products");
+          if (!response.ok) throw new Error();
+          const books = await response.json();
+          for (const book of books) {
+            const row = document.createElement("li");
+            row.textContent = book.title;
+            const price = document.createElement("strong");
+            price.textContent = "Rs. " + book.price;
+            row.append(price);
+            list.append(row);
+          }
+        } catch {
+          list.textContent = "Could not load the books.";
+        }
+      }
+      loadProducts();
+    </script>
+  </body>
+</html>

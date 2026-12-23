@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Fiction",
+    "price": 850,
+    "image": "pride-prejudice.jpg"
+  },
+  {
+    "id": 2,
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "category": "Mystery",
+    "price": 950,
+    "image": "sherlock-holmes.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Alice’s Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "category": "Children’s books",
+    "price": 650,
+    "image": "alice-wonderland.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "category": "Adventure",
+    "price": 750,
+    "image": "treasure-island.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "category": "Fiction",
+    "price": 990,
+    "image": "little-women.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "category": "Fiction",
+    "price": 890,
+    "image": "frankenstein.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "category": "Adventure",
+    "price": 1250,
+    "image": "moby-dick.jpg"
+  },
+  {
+    "id": 8,
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "category": "Children’s books",
+    "price": 790,
+    "image": "secret-garden.jpg"
+  }
+]

@@ -1,0 +1,45 @@
+body {
+  margin: 8vh auto;
+  padding: 1rem;
+  max-width: 28rem;
+  background: #f8f7ef;
+  color: #294b3b;
+  font: 1rem/1.6 Arial;
+}
+nav {
+  display: flex;
+  gap: 2rem;
+}
+a {
+  color: inherit;
+}
+main {
+  background: white;
+  border: 1px solid #deded5;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+h1 {
+  font: 2rem Georgia;
+  margin-top: 0;
+}
+button,
+input {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid #315c43;
+  border-radius: 4px;
+}
+button {
+  background: #315c43;
+  color: white;
+  cursor: pointer;
+}
+output {
+  padding: 1rem;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+}
