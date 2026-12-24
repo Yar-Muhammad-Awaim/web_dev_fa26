@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" width="180" height="260">
+  <rect width="180" height="260" rx="4" fill="#3a4c3e"/>
+  <rect x="10" y="10" width="160" height="240" rx="2" fill="none" stroke="#d8c8a0" stroke-width="1.5"/>
+  <rect x="16" y="16" width="148" height="228" fill="none" stroke="#d8c8a0" stroke-width="0.6" stroke-dasharray="3 2"/>
+  <text x="90" y="54" text-anchor="middle" fill="#d8c8a0" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">BOOK CORNER CLASSICS</text>
+  <line x1="45" y1="68" x2="135" y2="68" stroke="#d8c8a0" stroke-width="0.8"/>
+  <text x="90" y="122" text-anchor="middle" fill="#fcfbf8" font-family="Georgia, serif" font-size="24" font-weight="bold">Jane Eyre</text>
+  <line x1="60" y1="142" x2="120" y2="142" stroke="#d8c8a0" stroke-width="0.8"/>
+  <text x="90" y="170" text-anchor="middle" fill="#e6dec8" font-family="Georgia, serif" font-size="12" font-style="italic">Charlotte Brontë</text>
+  <text x="90" y="226" text-anchor="middle" fill="#d8c8a0" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.5">FICTION</text>
+</svg>

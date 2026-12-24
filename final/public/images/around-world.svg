@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" width="180" height="260">
+  <rect width="180" height="260" rx="4" fill="#5e3d2e"/>
+  <rect x="10" y="10" width="160" height="240" rx="2" fill="none" stroke="#e4cfa3" stroke-width="1.5"/>
+  <rect x="16" y="16" width="148" height="228" fill="none" stroke="#e4cfa3" stroke-width="0.6" stroke-dasharray="3 2"/>
+  <text x="90" y="52" text-anchor="middle" fill="#e4cfa3" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">BOOK CORNER CLASSICS</text>
+  <line x1="45" y1="66" x2="135" y2="66" stroke="#e4cfa3" stroke-width="0.8"/>
+  <text x="90" y="104" text-anchor="middle" fill="#fcfbf8" font-family="Georgia, serif" font-size="16" font-weight="bold">Around the World</text>
+  <text x="90" y="128" text-anchor="middle" fill="#fcfbf8" font-family="Georgia, serif" font-size="16" font-weight="bold">in Eighty Days</text>
+  <line x1="60" y1="146" x2="120" y2="146" stroke="#e4cfa3" stroke-width="0.8"/>
+  <text x="90" y="174" text-anchor="middle" fill="#f0e4cc" font-family="Georgia, serif" font-size="12" font-style="italic">Jules Verne</text>
+  <text x="90" y="226" text-anchor="middle" fill="#e4cfa3" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.5">ADVENTURE</text>
+</svg>
