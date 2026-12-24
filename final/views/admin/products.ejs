@@ -1,0 +1,33 @@
+<%- include('../partials/header', { pageTitle: 'Admin Catalogue — Book Corner' }) %>
+    <main class="mx-auto w-full max-w-[1140px] px-3 product-main">
+        <div class="admin-topbar">
+            <div>
+                <p class="eyebrow">BOOK CORNER ADMINISTRATION</p>
+                <h1>Manage Products</h1>
+            </div>
+            <div class="admin-topbar-actions">
+                <% if (isAdmin) { %>
+                    <form method="POST" action="/admin/logout" class="inline-form">
+                        <button class="button border button-outline" type="submit">Logout</button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (successMessages && successMessages.length > 0) { %>
+            <% successMessages.forEach((msg) => { %>
+                <div class="flash-message flash-success" role="status"><%= msg %></div>
+            <% }) %>
+        <% } %>
+
+        <% if (errorMessages && errorMessages.length > 0) { %>
+            <% errorMessages.forEach((msg) => { %>
+                <div class="flash-message flash-error" role="alert"><%= msg %></div>
+            <% }) %>
+        <% } %>
+
+        <section class="admin-panel">
+            <p>You are logged in as admin. Currently tracking <strong><%= products.length %></strong> <%= products.length === 1 ? 'book' : 'books' %> in MongoDB. Full CRUD controls will be added in Task 6.</p>
+        </section>
+    </main>
+<%- include('../partials/footer') %>

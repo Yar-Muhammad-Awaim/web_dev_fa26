@@ -256,4 +256,177 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin-bottom: 0.5rem; }
     cursor: default;
 }
 
+/* Admin panel, auth form, flash banners, and tables */
+.auth-card,
+.form-card,
+.admin-panel {
+    background: #ffffff;
+    border: 1px solid #e2e3da;
+    border-radius: 4px;
+    padding: 2rem;
+}
+.auth-card {
+    max-width: 480px;
+    margin: 2.5rem auto;
+}
+.form-card {
+    max-width: 720px;
+    margin: 1.5rem auto 2.5rem;
+}
+.auth-intro {
+    color: #586257;
+    font-size: 0.9rem;
+}
+.admin-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #deded2;
+}
+.admin-topbar h1 {
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+.admin-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+.flash-message {
+    padding: 0.85rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+.flash-success {
+    background: #edf5ef;
+    border: 1px solid #b6d4be;
+    color: #1f4b32;
+}
+.flash-error {
+    background: #fde8e8;
+    border: 1px solid #e7b5b5;
+    color: #8b2020;
+}
+.flash-error ul {
+    margin: 0.4rem 0 0 1.25rem;
+    padding: 0;
+}
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (min-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #3e4b42;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cfd3c7;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #293b31;
+    font-size: 0.92rem;
+    font-family: Arial, sans-serif;
+}
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #315c43;
+    outline-offset: 1px;
+}
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+.form-actions .button,
+.admin-topbar-actions .button,
+.table-actions .button {
+    cursor: pointer;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.admin-table th,
+.admin-table td {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid #e6e7df;
+    text-align: left;
+    vertical-align: middle;
+}
+.admin-table th {
+    background: #eeeee2;
+    color: #293b31;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+}
+.admin-table tbody tr:hover {
+    background: #faf9f4;
+}
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.button-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+}
+.button-danger {
+    background: #ffffff;
+    border-color: #b43c3c;
+    color: #9b2c2c;
+}
+.button-danger:hover {
+    background: #9b2c2c;
+    border-color: #9b2c2c;
+    color: #ffffff;
+}
+
+
 

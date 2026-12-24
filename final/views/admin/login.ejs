@@ -1,0 +1,30 @@
+<%- include('../partials/header', { pageTitle: 'Admin Login — Book Corner' }) %>
+    <main class="mx-auto w-full max-w-[1140px] px-3 product-main">
+        <section class="auth-card" aria-labelledby="login-title">
+            <p class="eyebrow">BOOK CORNER ADMINISTRATION</p>
+            <h1 id="login-title">Admin Login</h1>
+            <p class="auth-intro">Sign in with your administrator password to manage the Book Corner catalogue.</p>
+
+            <% if (errorMessages && errorMessages.length > 0) { %>
+                <% errorMessages.forEach((msg) => { %>
+                    <div class="flash-message flash-error" role="alert"><%= msg %></div>
+                <% }) %>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="flash-message flash-error" role="alert"><%= error %></div>
+            <% } %>
+
+            <form method="POST" action="/admin/login" class="admin-form">
+                <div class="form-group">
+                    <label for="password">Admin Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <div class="form-actions">
+                    <button class="button border button-solid" type="submit">Log In</button>
+                    <a class="back-link" href="/">&larr; Back to store</a>
+                </div>
+            </form>
+        </section>
+    </main>
+<%- include('../partials/footer') %>
