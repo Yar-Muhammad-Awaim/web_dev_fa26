@@ -72,10 +72,10 @@
       <section class="category-strip" id="categories" aria-label="Book categories">
         <h2>On our shelves</h2>
         <ul>
-          <li>Fiction</li>
-          <li>Mystery</li>
-          <li>Adventure</li>
-          <li>Children’s books</li>
+          <li><a href="#books" data-category="Fiction">Fiction</a></li>
+          <li><a href="#books" data-category="Mystery">Mystery</a></li>
+          <li><a href="#books" data-category="Adventure">Adventure</a></li>
+          <li><a href="#books" data-category="Children’s books">Children’s books</a></li>
         </ul>
       </section>
       <section id="books" aria-labelledby="books-title">
@@ -84,9 +84,26 @@
             <p class="eyebrow">PICK YOUR NEXT READ</p>
             <h2 id="books-title">The classics shelf</h2>
           </div>
-          <p id="size"></p>
+          <p id="size" role="status">Loading books…</p>
+        </div>
+        <div class="catalogue-controls" id="catalogue-controls" hidden>
+          <label>Search the shelf
+            <input id="search" type="search" placeholder="Title or author" />
+          </label>
+          <label>Category
+            <select id="category"><option value="">All categories</option></select>
+          </label>
+          <label>Sort by
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price, low to high</option>
+              <option value="price-high">Price, high to low</option>
+              <option value="title">Title, A to Z</option>
+            </select>
+          </label>
         </div>
         <div id="grid"></div>
+        <p id="catalogue-note" class="catalogue-note" hidden></p>
       </section>
       <p role="status" id="message"></p>
     </main>

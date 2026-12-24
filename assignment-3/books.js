@@ -1,52 +1,106 @@
 const grid = document.querySelector("#grid");
-const parameters = new URLSearchParams(location.search);
-const id = Number(parameters.get("id") || 1);
+const detail = document.querySelector("#detail");
+const id = Number(new URLSearchParams(location.search).get("id") ?? 1);
 
-function showBook(book) {
+function bookCard(book, isDetail = false) {
   const card = document.createElement("article");
   card.className = "book-card";
   card.innerHTML = `
-    <a class="book-image" href="product.html?id=${book.id}">
-      <img src="images/${book.image}" alt="${book.title} cover"></a>
+    <a class="book-image"><img width="150" height="210" alt=""></a>
     <div class="book-content">
-      <p class="book-category">${book.category}</p>
-      <h2 class="book-title"><a href="product.html?id=${book.id}">${book.title}</a></h2>
-      <p class="author">${book.author}</p>
-      <p class="price">Rs. ${book.price}</p>
-      <form><button>Add to Cart</button></form></div>`;
+      <p class="book-category"></p>
+      ${isDetail ? '<h1 class="book-title"></h1>' : '<h3 class="book-title"><a></a></h3>'}
+      <p class="author"></p>
+      ${isDetail ? '<p class="description"></p>' : ''}
+      <p class="price"></p>
+      <form>
+        ${isDetail ? '<label>Quantity<input type="number" min="1" max="99" value="1" required></label>' : ''}
+        <button>Add to Cart</button>
+      </form>
+    </div>`;
+
+  const url = `product.html?id=${encodeURIComponent(book.id)}`;
+  card.querySelector(".book-image").href = url;
+  const image = card.querySelector("img");
+  image.src = `images/${encodeURIComponent(book.image)}`;
+  image.alt = `${book.title} cover`;
+  const title = card.querySelector(isDetail ? ".book-title" : ".book-title a");
+  title.textContent = book.title;
+  if (isDetail) card.querySelector(".description").textContent = book.description;
+  else title.href = url;
+  card.querySelector(".book-category").textContent = book.category;
+  card.querySelector(".author").textContent = book.author;
+  card.querySelector(".price").textContent = formatPrice(book.price);
+
   const form = card.querySelector("form");
-  if (grid) {
-    grid.append(card);
-  } else {
-    form.insertAdjacentHTML(
-      "afterbegin",
-      '<label>Quantity<input type="number" min="1" max="99" value="1" required></label>',
-    );
-    document.querySelector("#detail").append(card);
-  }
-  form.onsubmit = (event) => {
+  form.querySelector("button").setAttribute("aria-label", `Add to Cart: ${book.title}`);
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    let quantity = 1;
-    if (!grid) quantity = Number(form.querySelector("input").value);
-    addBook(book, quantity);
-  };
+    addBook(book, isDetail ? form.querySelector("input").valueAsNumber : 1);
+  });
+  return card;
+}
+
+function setupCatalogue(books) {
+  const controls = document.querySelector("#catalogue-controls");
+  const search = document.querySelector("#search");
+  const category = document.querySelector("#category");
+  const sort = document.querySelector("#sort");
+  const size = document.querySelector("#size");
+  const note = document.querySelector("#catalogue-note");
+  const categories = [...new Set(books.map((book) => book.category))].sort();
+  category.append(...categories.map((name) => new Option(name, name)));
+
+  function renderCatalogue() {
+    const query = search.value.trim().toLowerCase();
+    const matches = books.filter((book) =>
+      (!category.value || book.category === category.value) &&
+      `${book.title} ${book.author}`.toLowerCase().includes(query),
+    );
+    if (sort.value === "price-low") matches.sort((a, b) => a.price - b.price);
+    if (sort.value === "price-high") matches.sort((a, b) => b.price - a.price);
+    if (sort.value === "title") matches.sort((a, b) => a.title.localeCompare(b.title));
+    grid.replaceChildren(...matches.map((book) => bookCard(book)));
+    size.textContent = `${matches.length} of ${books.length} books`;
+    note.hidden = matches.length > 0;
+    note.textContent = "No matching books. Try another title, author, or category.";
+  }
+
+  search.addEventListener("input", renderCatalogue);
+  category.addEventListener("change", renderCatalogue);
+  sort.addEventListener("change", renderCatalogue);
+  for (const link of document.querySelectorAll("[data-category]")) {
+    link.addEventListener("click", () => {
+      search.value = "";
+      category.value = link.dataset.category;
+      renderCatalogue();
+    });
+  }
+  controls.hidden = false;
+  renderCatalogue();
 }
 
 async function loadBooks() {
+  const status = grid ? document.querySelector("#size") : detail.querySelector("[role=status]");
   try {
     const response = await fetch("products.json");
-    if (!response.ok) throw new Error();
-    const data = await response.json();
+    if (!response.ok) throw new Error("Catalogue unavailable");
+    const books = await response.json();
     if (grid) {
-      document.querySelector("#size").textContent = data.length + " books to discover";
-      data.forEach(showBook);
-    } else {
-      const book = data.find((book) => book.id === id);
-      if (book) showBook(book);
-      else message.textContent = "Book not found.";
+      setupCatalogue(books);
+      return;
     }
+
+    const book = books.find((entry) => entry.id === id);
+    if (!book) {
+      status.textContent = "Book not found.";
+      return;
+    }
+    document.title = `${book.title} — Book Corner`;
+    detail.replaceChildren(bookCard(book, true));
   } catch {
-    message.textContent = "Could not load books. Please reload the page.";
+    status.textContent = "Could not load books. Please reload the page.";
   }
 }
+
 loadBooks();

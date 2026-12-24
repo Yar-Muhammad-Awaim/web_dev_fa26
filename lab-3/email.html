@@ -8,23 +8,32 @@
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <nav>
+    <nav aria-label="JavaScript drills">
       <a href="quantity.html">Quantity</a>
       <a href="search.html">Search</a>
-      <a href="email.html">Email</a>
+      <a href="email.html" aria-current="page">Email</a>
     </nav>
     <main>
-      <h1>Email address</h1>
-      <input type="email" aria-label="Email address" placeholder="name@example.com" />
-      <p role="status"></p>
+      <p class="context">Book Corner · DOM and events</p>
+      <h1>Email validation</h1>
+      <label for="email">Email address</label>
+      <input id="email" type="email" aria-describedby="feedback" placeholder="name@example.com" autocomplete="email" />
+      <p id="feedback" class="feedback" role="status">Enter your email to check its format.</p>
       <script>
-        const email = document.querySelector("input");
-        const message = document.querySelector("p");
-        email.oninput = () => {
-          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
-          message.style.color = valid ? "green" : "firebrick";
-          message.textContent = valid ? "✓ Valid email" : "Enter a valid email address.";
-        };
+        const email = document.querySelector("#email");
+        const feedback = document.querySelector("#feedback");
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        email.addEventListener("input", () => {
+          const value = email.value.trim();
+          const valid = pattern.test(value);
+          email.setAttribute("aria-invalid", String(Boolean(value) && !valid));
+          feedback.classList.toggle("valid", valid);
+          feedback.classList.toggle("invalid", Boolean(value) && !valid);
+          if (!value) feedback.textContent = "Enter your email to check its format.";
+          else if (valid) feedback.textContent = "✓ Valid email format.";
+          else feedback.textContent = "Enter an email like name@example.com.";
+        });
       </script>
     </main>
   </body>

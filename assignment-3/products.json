@@ -5,7 +5,8 @@
     "author": "Jane Austen",
     "category": "Fiction",
     "price": 850,
-    "image": "pride-prejudice.jpg"
+    "image": "pride-prejudice.jpg",
+    "description": "Elizabeth Bennet has little patience for pride, least of all Mr. Darcy’s. In a village preoccupied with marriage and money, a series of visits and misunderstandings forces them both to reconsider their first impressions."
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "author": "Arthur Conan Doyle",
     "category": "Mystery",
     "price": 950,
-    "image": "sherlock-holmes.jpg"
+    "image": "sherlock-holmes.jpg",
+    "description": "From his rooms at Baker Street, Sherlock Holmes follows the clues others overlook. Dr. Watson recounts twelve cases involving suspicious inheritances, coded messages and a royal scandal."
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "author": "Lewis Carroll",
     "category": "Children’s books",
     "price": 650,
-    "image": "alice-wonderland.jpg"
+    "image": "alice-wonderland.jpg",
+    "description": "A hurried white rabbit leads Alice into a world of changing sizes, impossible tea parties and a queen who makes her own rules. Lewis Carroll’s playful adventure turns ordinary logic upside down."
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "author": "Robert Louis Stevenson",
     "category": "Adventure",
     "price": 750,
-    "image": "treasure-island.jpg"
+    "image": "treasure-island.jpg",
+    "description": "When a sea captain leaves behind a map, young Jim Hawkins sets sail in search of buried gold. On the voyage, he must decide whether to trust the ship’s charming cook, Long John Silver."
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "author": "Louisa May Alcott",
     "category": "Fiction",
     "price": 990,
-    "image": "little-women.jpg"
+    "image": "little-women.jpg",
+    "description": "The four March sisters grow up in Massachusetts during the American Civil War. Meg, Jo, Beth and Amy test their ambitions and loyalties as family life gives way to the choices of adulthood."
   },
   {
     "id": 6,
@@ -45,7 +50,8 @@
     "author": "Mary Shelley",
     "category": "Fiction",
     "price": 890,
-    "image": "frankenstein.jpg"
+    "image": "frankenstein.jpg",
+    "description": "Victor Frankenstein creates a living being and recoils from what he has made. Mary Shelley gives both creator and creature a voice in a story about ambition, loneliness and responsibility."
   },
   {
     "id": 7,
@@ -53,7 +59,8 @@
     "author": "Herman Melville",
     "category": "Adventure",
     "price": 1250,
-    "image": "moby-dick.jpg"
+    "image": "moby-dick.jpg",
+    "description": "A sailor named Ishmael joins the crew of the Pequod, whose captain is consumed by the hunt for a white whale. Life aboard a nineteenth-century whaling ship unfolds around Ahab’s pursuit."
   },
   {
     "id": 8,
@@ -61,6 +68,7 @@
     "author": "Frances Hodgson Burnett",
     "category": "Children’s books",
     "price": 790,
-    "image": "secret-garden.jpg"
+    "image": "secret-garden.jpg",
+    "description": "Sent to live in a Yorkshire manor, Mary Lennox discovers a locked garden and hears someone crying in the corridors. With two unexpected friends, she begins to bring the neglected garden back to life."
   }
 ]

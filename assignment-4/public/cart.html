@@ -52,28 +52,34 @@
     <main class="page mx-auto px-3">
       <h1>Your cart</h1>
       <div class="columns">
-        <section>
+        <section class="cart-panel" aria-labelledby="cart-title">
+          <h2 id="cart-title">Books in your cart</h2>
           <div id="items"></div>
-          <p class="product-price" id="total"></p>
+          <p class="product-price" id="total" aria-live="polite"></p>
           <a href="index.html#books">Continue shopping</a>
         </section>
         <form id="checkout" novalidate hidden>
           <h2>Delivery details</h2>
+          <p id="checkout-account" hidden><a href="login.html">Log in</a> to place your order. Your cart stays in this tab.</p>
           <label>
             Full name
-            <input name="fullName" autocomplete="name" />
+            <input name="fullName" aria-describedby="fullName-error" autocomplete="name" required maxlength="120" />
+            <span class="field-error" id="fullName-error"></span>
           </label>
           <label>
             Email
-            <input type="email" name="email" autocomplete="email" />
+            <input type="email" name="email" aria-describedby="email-error" autocomplete="email" required maxlength="254" />
+            <span class="field-error" id="email-error"></span>
           </label>
           <label>
             Mobile number
-            <input type="tel" name="phone" placeholder="03001234567" autocomplete="tel" />
+            <input type="tel" name="phone" aria-describedby="phone-error" placeholder="03001234567" autocomplete="tel" required maxlength="20" />
+            <span class="field-error" id="phone-error"></span>
           </label>
           <label>
             Address
-            <textarea name="address" autocomplete="street-address"></textarea>
+            <textarea name="address" aria-describedby="address-error" autocomplete="street-address" required maxlength="500"></textarea>
+            <span class="field-error" id="address-error"></span>
           </label>
           <p role="alert" id="error"></p>
           <button>Place order</button>

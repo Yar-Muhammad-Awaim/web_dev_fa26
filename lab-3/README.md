@@ -1,7 +1,9 @@
-# Lab 3 — DOM events
+# Lab 3 — DOM and event handling
 
-Open quantity.html in a browser. Use the links to switch pages.
+Open `quantity.html` in a browser and use the shared navigation to switch drills.
 
-- quantity.html handles button clicks and stops at one.
-- search.html compares typed text with ten titles and hides nonmatches.
-- email.html checks a regular expression on every input event.
+- **Quantity** responds to clicks and disables the minus button when the count reaches one.
+- **Search** filters ten hardcoded book titles on each input event and shows the number of matches.
+- **Email** uses a regular expression to show a green check or a red error as you type.
+
+Each drill has its own HTML and JavaScript. All three pages share one stylesheet.

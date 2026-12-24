@@ -8,14 +8,17 @@
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <nav>
+    <nav aria-label="JavaScript drills">
       <a href="quantity.html">Quantity</a>
-      <a href="search.html">Search</a>
+      <a href="search.html" aria-current="page">Search</a>
       <a href="email.html">Email</a>
     </nav>
     <main>
-      <h1>Find a book</h1>
-      <input type="search" aria-label="Search by title" placeholder="Search by title" />
+      <p class="context">Book Corner · DOM and events</p>
+      <h1>Live book search</h1>
+      <label for="search">Filter by title</label>
+      <input id="search" type="search" placeholder="Try Treasure or Jane" autocomplete="off" />
+      <p id="matches" class="hint" role="status">10 of 10 titles</p>
       <ul>
         <li>Pride and Prejudice</li>
         <li>The Adventures of Sherlock Holmes</li>
@@ -28,14 +31,24 @@
         <li>Emma</li>
         <li>Jane Eyre</li>
       </ul>
+      <p id="empty" hidden>No titles match your search.</p>
       <script>
-        const search = document.querySelector("input");
-        search.oninput = () => {
+        const search = document.querySelector("#search");
+        const books = [...document.querySelectorAll("li")];
+        const matches = document.querySelector("#matches");
+        const empty = document.querySelector("#empty");
+
+        search.addEventListener("input", () => {
           const query = search.value.trim().toLowerCase();
-          for (const book of document.querySelectorAll("li")) {
-            book.hidden = !book.textContent.toLowerCase().includes(query);
+          let count = 0;
+          for (const book of books) {
+            const visible = book.textContent.toLowerCase().includes(query);
+            book.hidden = !visible;
+            if (visible) count++;
           }
-        };
+          matches.textContent = `${count} of ${books.length} titles`;
+          empty.hidden = count > 0;
+        });
       </script>
     </main>
   </body>

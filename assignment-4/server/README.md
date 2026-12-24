@@ -1,12 +1,19 @@
 # Local setup
 
-With Node.js 22 or newer and MongoDB running locally, run `npm ci` then
-`npm start` in this folder. Visit http://127.0.0.1:3000/.
+Run MongoDB locally and use Node.js 22 or newer. From this folder, run `npm ci` and `npm start`. Open http://127.0.0.1:3000/.
 
-The default database URL is `mongodb://127.0.0.1:27017/book_corner`.
-Set MONGO_URL to use another database, including its name in the URL.
-On startup an empty products collection is filled once from books.json.
-Products, users and orders live in MongoDB. Passwords are hashed with bcrypt.
-Sessions use Express's in-memory store for local coursework and expire
-after an hour or on restart. A random secret is generated on startup unless
-SESSION_SECRET is set. Keep credentials outside the repository.
+- `MONGO_URL` defaults to `mongodb://127.0.0.1:27017/book_corner`. Include a database name if you supply a different URL.
+- `PORT` defaults to `3000`.
+- `SESSION_SECRET` is optional for local use. The server generates a new secret at startup when the environment variable is absent.
+
+The server inserts missing seed books from `books.json` and fills in descriptions for existing seed records that lack them. The models in `models.js` handle MongoDB access through Mongoose. Passwords use bcrypt hashes. Login sessions use the Express process's session store and expire after one hour or on restart.
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/products` | List the catalogue |
+| `GET /api/products/:id` | Get a single book |
+| `POST /api/auth/register` | Create an account and start a session |
+| `POST /api/auth/login` | Start a session for an existing account |
+| `GET /api/session` | Check whether the browser is signed in |
+| `POST /api/logout` | End the browser session |
+| `POST /api/orders` | Create an order for the signed-in account |

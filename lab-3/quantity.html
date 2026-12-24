@@ -8,28 +8,35 @@
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <nav>
-      <a href="quantity.html">Quantity</a>
+    <nav aria-label="JavaScript drills">
+      <a href="quantity.html" aria-current="page">Quantity</a>
       <a href="search.html">Search</a>
       <a href="email.html">Email</a>
     </nav>
     <main>
-      <h1>Quantity</h1>
-      <p>Pride and Prejudice</p>
-      <button id="minus" aria-label="Decrease">−</button>
-      <output>1</output>
-      <button id="plus" aria-label="Increase">+</button>
+      <p class="context">Book Corner · DOM and events</p>
+      <h1>Quantity stepper</h1>
+      <p>Choose how many copies of <cite>Pride and Prejudice</cite> to add.</p>
+      <div class="stepper" aria-label="Number of copies" role="group">
+        <button type="button" id="minus" aria-label="Decrease quantity" disabled>−</button>
+        <output for="minus plus" aria-label="Quantity">1</output>
+        <button type="button" id="plus" aria-label="Increase quantity">+</button>
+      </div>
+      <p class="hint">Minimum quantity is one copy.</p>
       <script>
         let quantity = 1;
         const result = document.querySelector("output");
-        document.querySelector("#plus").onclick = () => {
-          quantity++;
-          result.textContent = quantity;
-        };
-        document.querySelector("#minus").onclick = () => {
-          if (quantity > 1) quantity--;
-          result.textContent = quantity;
-        };
+        const minus = document.querySelector("#minus");
+        const plus = document.querySelector("#plus");
+
+        function changeQuantity(amount) {
+          quantity = Math.max(1, quantity + amount);
+          result.value = quantity;
+          minus.disabled = quantity === 1;
+        }
+
+        plus.addEventListener("click", () => changeQuantity(1));
+        minus.addEventListener("click", () => changeQuantity(-1));
       </script>
     </main>
   </body>

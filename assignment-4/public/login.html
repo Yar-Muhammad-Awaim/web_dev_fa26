@@ -54,11 +54,11 @@
         <h1>Log in</h1>
         <label>
           Email
-          <input name="email" type="email" required />
+          <input name="email" type="email" autocomplete="email" maxlength="254" required />
         </label>
         <label>
           Password (8 or more characters)
-          <input type="password" name="password" minlength="8" required />
+          <input type="password" name="password" autocomplete="current-password" minlength="8" required />
         </label>
         <button>Log in</button>
         <p role="alert" id="error"></p>

@@ -54,11 +54,11 @@
         <h1>Create an account</h1>
         <label>
           Email
-          <input name="email" type="email" required />
+          <input name="email" type="email" autocomplete="email" maxlength="254" required />
         </label>
         <label>
           Password (8 or more characters)
-          <input type="password" name="password" minlength="8" required />
+          <input type="password" name="password" autocomplete="new-password" minlength="8" required />
         </label>
         <button>Create an account</button>
         <p role="alert" id="error"></p>

@@ -1,7 +1,12 @@
 const form = document.querySelector("#auth");
 const error = document.querySelector("#error");
+const button = form.querySelector("button");
+form.addEventListener("input", () => { error.textContent = ""; });
 form.onsubmit = async (event) => {
   event.preventDefault();
+  if (button.disabled) return;
+  button.disabled = true;
+  error.textContent = "";
   try {
     const response = await fetch(form.action, {
       method: "POST",
@@ -17,5 +22,7 @@ form.onsubmit = async (event) => {
     else location.href = "index.html";
   } catch {
     error.textContent = "Cannot connect to the server.";
+  } finally {
+    button.disabled = false;
   }
 };

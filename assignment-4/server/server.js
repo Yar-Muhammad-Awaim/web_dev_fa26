@@ -1,19 +1,16 @@
 const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
-const { MongoClient } = require("mongodb");
+const mongoose = require("mongoose");
+const { Product, User, Order } = require("./models");
 // Generate a fresh session secret for local runs when none is configured.
 const { randomBytes } = require("node:crypto");
 const path = require("node:path");
 const app = express();
-const client = new MongoClient(
-  process.env.MONGO_URL || "mongodb://127.0.0.1:27017/book_corner",
-);
-const db = client.db();
-const products = db.collection("products");
-const users = db.collection("users");
-const orders = db.collection("orders");
-app.use(express.json());
+const port = Number(process.env.PORT || 3000);
+const mongoUrl = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/book_corner";
+const productFields = "-_id -__v";
+app.use(express.json({ limit: "32kb" }));
 app.use(
   session({
     secret: process.env.SESSION_SECRET || randomBytes(32).toString("hex"),
@@ -29,10 +26,14 @@ app.get("/tailwind.css", (req, res) =>
 app.use(express.static(path.join(__dirname, "../public")));
 
 app.get("/api/products", async (req, res) => {
-  res.json(await products.find().sort({ id: 1 }).toArray());
+  res.json(await Product.find({}, productFields).sort({ id: 1 }).lean());
 });
 app.get("/api/products/:id", async (req, res) => {
-  const product = await products.findOne({ id: Number(req.params.id) });
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) {
+    return res.status(400).json({ error: "Invalid book ID." });
+  }
+  const product = await Product.findOne({ id }, productFields).lean();
   if (!product) return res.status(404).json({ error: "Book not found." });
   res.json(product);
 });
@@ -40,34 +41,50 @@ app.get("/api/products/:id", async (req, res) => {
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function checkCredentials(req, res, next) {
   const { email, password } = req.body || {};
-  if (typeof email !== "string" || !emailPattern.test(email)) {
+  if (typeof email !== "string" || email.length > 254 || !emailPattern.test(email.trim())) {
     return res.status(400).json({ error: "Enter a valid email." });
   }
   if (typeof password !== "string" || password.length < 8 || bcrypt.truncates(password)) {
     return res.status(400).json({ error: "Use at least 8 characters and at most 72 bytes." });
   }
-  req.body.email = email.toLowerCase();
+  req.body.email = email.trim().toLowerCase();
   next();
 }
+
+function signIn(req, userId) {
+  return new Promise((resolve, reject) => {
+    req.session.regenerate((error) => {
+      if (error) return reject(error);
+      req.session.userId = userId.toString();
+      req.session.save((error) => error ? reject(error) : resolve());
+    });
+  });
+}
+
 app.post("/api/auth/register", checkCredentials, async (req, res) => {
   const { email, password } = req.body;
   const passwordHash = await bcrypt.hash(password, 12);
-  const user = await users.insertOne({ email, passwordHash });
-  req.session.userId = user.insertedId.toString();
+  const user = await User.create({ email, passwordHash });
+  await signIn(req, user._id);
   res.status(201).json({ email });
 });
 app.post("/api/auth/login", checkCredentials, async (req, res) => {
   const { email, password } = req.body;
-  const user = await users.findOne({ email });
+  const user = await User.findOne({ email }).lean();
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
     return res.status(401).json({ error: "Incorrect email or password." });
   }
-  req.session.userId = user._id.toString();
+  await signIn(req, user._id);
   res.json({ email });
 });
-app.get("/api/session", (req, res) => res.json({ loggedIn: Boolean(req.session.userId) }));
-app.post("/api/logout", (req, res) => {
-  req.session.destroy(() => res.sendStatus(204));
+app.get("/api/session", (req, res) => {
+  res.set("Cache-Control", "no-store").json({ loggedIn: Boolean(req.session.userId) });
+});
+app.post("/api/logout", (req, res, next) => {
+  req.session.destroy((error) => {
+    if (error) return next(error);
+    res.clearCookie("bookCorner").status(204).end();
+  });
 });
 
 function requireLogin(req, res, next) {
@@ -76,64 +93,72 @@ function requireLogin(req, res, next) {
 }
 function validDelivery(details) {
   if (!details) return false;
-  if (typeof details.fullName !== "string" || details.fullName.trim().length < 2) return false;
-  if (typeof details.address !== "string" || details.address.trim().length < 5) return false;
-  if (typeof details.email !== "string" || !emailPattern.test(details.email)) return false;
+  if (typeof details.fullName !== "string" || details.fullName.length < 2 || details.fullName.length > 120) return false;
+  if (typeof details.address !== "string" || details.address.length < 5 || details.address.length > 500) return false;
+  if (typeof details.email !== "string" || details.email.length > 254 || !emailPattern.test(details.email)) return false;
   if (typeof details.phone !== "string") return false;
   return /^(0|\+92)3\d{9}$/.test(details.phone);
 }
 
 app.post("/api/orders", requireLogin, async (req, res) => {
-  const { details, items } = req.body || {};
+  const { details: submittedDetails, items } = req.body || {};
+  const details = Object.fromEntries(
+    ["fullName", "email", "phone", "address"].map((name) => {
+      const value = submittedDetails?.[name];
+      return [name, typeof value === "string" ? value.trim() : value];
+    }),
+  );
   if (!validDelivery(details)) {
     return res.status(400).json({ error: "Check your delivery details." });
   }
   if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
     return res.status(400).json({ error: "Invalid cart." });
   }
-  const lines = [];
-  let total = 0;
+  const quantities = new Map();
   for (const item of items) {
-    if (!item || !Number.isInteger(item.id)) {
+    if (!item || !Number.isSafeInteger(item.id) || item.id < 1) {
       return res.status(400).json({ error: "Invalid book ID." });
     }
     if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99) {
       return res.status(400).json({ error: "Quantity must be between 1 and 99." });
     }
-    const duplicate = lines.find((line) => line.id === item.id);
-    if (duplicate) return res.status(400).json({ error: "Duplicate book." });
-    // Always use the price stored in MongoDB.
-    const book = await products.findOne({ id: item.id });
-    if (!book) return res.status(404).json({ error: "Book not found." });
-    lines.push({ id: book.id, price: book.price, quantity: item.quantity });
-    total += book.price * item.quantity;
+    if (quantities.has(item.id)) return res.status(400).json({ error: "Duplicate book." });
+    quantities.set(item.id, item.quantity);
   }
-  const order = await orders.insertOne({
+  const books = await Product.find({ id: { $in: [...quantities.keys()] } }, "id title price").lean();
+  if (books.length !== quantities.size) return res.status(404).json({ error: "Book not found." });
+  // Use the database price for the stored receipt.
+  const lines = books.map(({ id, title, price }) => ({ id, title, price, quantity: quantities.get(id) }));
+  const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  const order = await Order.create({
     userId: req.session.userId,
     details,
     items: lines,
     total,
-    createdAt: new Date(),
   });
-  res.status(201).json({ orderId: order.insertedId, total });
+  res.status(201).json({ orderId: order.id, total });
 });
+app.use("/api", (req, res) => res.status(404).json({ error: "API route not found." }));
 app.use((err, req, res, next) => {
   // MongoDB reports 11000 when an email is already in use.
   if (err.code === 11000) return res.status(409).json({ error: "Email already registered." });
   if (err.status === 400) return res.status(400).json({ error: "Invalid JSON." });
+  if (err.status === 413) return res.status(413).json({ error: "Request is too large." });
   console.error(err.message);
   res.status(500).json({ error: "Server error." });
 });
 async function start() {
-  await client.connect();
-  await users.createIndex({ email: 1 }, { unique: true });
-  await products.createIndex({ id: 1 }, { unique: true });
-  const count = await products.countDocuments();
-  if (count === 0) {
-    const books = require("./books.json");
-    await products.insertMany(books);
-  }
-  app.listen(3000, "127.0.0.1", () => console.log("http://127.0.0.1:3000"));
+  await mongoose.connect(mongoUrl);
+  await Promise.all([User.init(), Product.init(), Order.init()]);
+  const books = require("./books.json");
+  await Product.bulkWrite(books.map((book) => ({
+    updateOne: { filter: { id: book.id }, update: { $setOnInsert: book }, upsert: true },
+  })));
+  // Backfill descriptions in databases created by the original submission.
+  await Product.bulkWrite(books.map(({ id, description }) => ({
+    updateOne: { filter: { id, description: { $exists: false } }, update: { $set: { description } } },
+  })));
+  app.listen(port, "127.0.0.1", () => console.log(`http://127.0.0.1:${port}`));
 }
 start().catch((error) => {
   console.error(error.message);

@@ -1,82 +1,115 @@
 const form = document.querySelector("#checkout");
 const error = document.querySelector("#error");
 const items = document.querySelector("#items");
+const total = document.querySelector("#total");
+const rules = {
+  fullName: [(value) => value.length >= 2 && value.length <= 120, "Enter your full name."],
+  email: [(value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254, "Enter a valid email address."],
+  phone: [(value) => /^(0|\+92)3\d{9}$/.test(value), "Use 03001234567 or +923001234567."],
+  address: [(value) => value.length >= 5 && value.length <= 500, "Enter your delivery address."],
+};
+
+function renderTotals() {
+  updateCart();
+  const amount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  total.textContent = `Subtotal · ${formatPrice(amount)}`;
+}
+
+function cartRow(item) {
+  const row = document.createElement("article");
+  row.className = "row";
+  row.innerHTML = `
+    <div class="cart-book"><a></a><small></small></div>
+    <label>Qty<input type="number" min="1" max="99" required></label>
+    <strong></strong>
+    <button type="button">Remove</button>`;
+  const title = row.querySelector("a");
+  title.href = `product.html?id=${encodeURIComponent(item.id)}`;
+  title.textContent = item.title;
+  row.querySelector("small").textContent = `${formatPrice(item.price)} each`;
+  const lineTotal = row.querySelector("strong");
+  lineTotal.textContent = formatPrice(item.price * item.quantity);
+  const input = row.querySelector("input");
+  input.value = item.quantity;
+  input.setAttribute("aria-label", `Quantity for ${item.title}`);
+  input.addEventListener("change", () => {
+    if (input.checkValidity()) item.quantity = input.valueAsNumber;
+    else input.value = item.quantity;
+    lineTotal.textContent = formatPrice(item.price * item.quantity);
+    renderTotals();
+  });
+  const remove = row.querySelector("button");
+  remove.setAttribute("aria-label", `Remove ${item.title}`);
+  remove.addEventListener("click", () => {
+    cart = cart.filter((book) => book.id !== item.id);
+    renderCart();
+    (items.querySelector("button") ?? document.querySelector(".cart-panel > a")).focus();
+  });
+  return row;
+}
 
 function renderCart() {
-  updateCart();
   form.hidden = cart.length === 0;
-  items.innerHTML = "";
+  items.replaceChildren(...cart.map(cartRow));
   if (!cart.length) items.textContent = "Your cart is empty.";
-  for (const item of cart) {
-    const row = document.createElement("article");
-    row.className = "row";
-    row.innerHTML =
-      '<strong></strong><label>Quantity<input type="number" min="1" max="99" required></label><span></span><button>Remove</button>';
-    row.querySelector("strong").textContent = item.title;
-    row.querySelector("span").textContent = "Rs. " + item.price * item.quantity;
-    const input = row.querySelector("input");
-    input.value = item.quantity;
-    input.onchange = () => {
-      if (input.checkValidity()) item.quantity = Number(input.value);
-      renderCart();
-    };
-    row.querySelector("button").onclick = () => {
-      cart = cart.filter((book) => book.id !== item.id);
-      renderCart();
-    };
-    items.append(row);
-  }
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  document.querySelector("#total").textContent = "Total Rs. " + total;
+  renderTotals();
 }
-renderCart();
-form.oninput = () => {
+
+function validateField(name) {
+  const input = form.elements[name];
+  const value = input.value.trim();
+  const [isValid, explanation] = rules[name];
+  const valid = isValid(value);
+  input.setAttribute("aria-invalid", String(!valid));
+  document.querySelector(`#${name}-error`).textContent = valid ? "" : explanation;
+  return valid;
+}
+
+form.addEventListener("input", (event) => {
   error.textContent = "";
-};
-form.onsubmit = async (event) => {
+  if (event.target.getAttribute("aria-invalid") === "true") validateField(event.target.name);
+});
+let submitting = false;
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const details = {
-    fullName: form.elements.fullName.value.trim(),
-    email: form.elements.email.value.trim(),
-    phone: form.elements.phone.value.trim(),
-    address: form.elements.address.value.trim(),
-  };
-  const errors = [];
-  if (details.fullName.length < 2) errors.push("Enter your full name.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email))
-    errors.push("Enter a valid email address.");
-  if (!/^(0|\+92)3\d{9}$/.test(details.phone))
-    errors.push("Use a mobile number like 03001234567.");
-  if (details.address.length < 5) errors.push("Enter a delivery address.");
-  error.textContent = errors.join(" ");
-  if (errors.length) return;
-  const button = form.querySelector("button");
-  button.disabled = true;
+  if (submitting || !cart.length) return;
+  error.textContent = "";
+  const invalid = Object.keys(rules).filter((name) => !validateField(name));
+  if (invalid.length) {
+    form.elements[invalid[0]].focus();
+    return;
+  }
+  const details = Object.fromEntries(
+    Object.keys(rules).map((name) => [name, form.elements[name].value.trim()]),
+  );
+  const orderItems = cart.map(({ id, quantity }) => ({ id, quantity }));
+  const controls = [...form.elements, ...items.querySelectorAll("button, input")];
+  submitting = true;
+  controls.forEach((control) => { control.disabled = true; });
   try {
-    // The server looks up prices using these book IDs.
-    const orderItems = cart.map(function (item) {
-      return { id: item.id, quantity: item.quantity };
-    });
     const response = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ details, items: orderItems }),
     });
     if (response.status === 401) {
-      location.href = "login.html";
-      return;
+      document.querySelector("#checkout-account").hidden = false;
     }
     const result = await response.json();
     if (!response.ok) {
       error.textContent = result.error;
       return;
     }
-    message.textContent = "Order placed. Total Rs. " + result.total;
     cart = [];
+    form.reset();
     renderCart();
+    message.textContent = `Order placed · ${formatPrice(result.total)} · Reference ${result.orderId}`;
   } catch {
     error.textContent = "Could not confirm your order. Check your connection.";
   } finally {
-    button.disabled = false;
+    submitting = false;
+    controls.forEach((control) => { control.disabled = false; });
   }
-};
+});
+
+renderCart();
