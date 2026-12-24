@@ -6,6 +6,7 @@
                 <h1>Manage Products</h1>
             </div>
             <div class="admin-topbar-actions">
+                <a class="button border button-solid no-underline" href="/admin/products/new">+ Add New Product</a>
                 <% if (isAdmin) { %>
                     <form method="POST" action="/admin/logout" class="inline-form">
                         <button class="button border button-outline" type="submit">Logout</button>
@@ -26,8 +27,54 @@
             <% }) %>
         <% } %>
 
-        <section class="admin-panel">
-            <p>You are logged in as admin. Currently tracking <strong><%= products.length %></strong> <%= products.length === 1 ? 'book' : 'books' %> in MongoDB. Full CRUD controls will be added in Task 6.</p>
+        <section class="admin-panel" aria-label="Catalogue table">
+            <% if (products.length === 0) { %>
+                <div class="empty-state">
+                    <p>No products available</p>
+                    <a class="button border button-solid no-underline" href="/admin/products/new">Add your first product</a>
+                </div>
+            <% } else { %>
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% products.forEach((product) => { %>
+                                <tr>
+                                    <td>
+                                        <a href="/products/<%= product._id %>"><%= product.name %></a>
+                                    </td>
+                                    <td><%= product.category %></td>
+                                    <td>Rs. <%= Number(product.price).toFixed(2) %></td>
+                                    <td>
+                                        <%= product.stock %>
+                                        <% if (product.stock === 0) { %>
+                                            <span class="stock-badge stock-badge-out" style="margin-left: 0.4rem;">Out of stock</span>
+                                        <% } else if (product.stock > 0 && product.stock < lowStockLimit) { %>
+                                            <span class="stock-badge stock-badge-low" style="margin-left: 0.4rem;">Low stock</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <a class="button button-sm border button-outline no-underline" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                                            <form method="POST" action="/admin/products/<%= product._id %>/delete" class="inline-form">
+                                                <button class="button button-sm border button-danger" type="submit">Delete</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
         </section>
     </main>
 <%- include('../partials/footer') %>
