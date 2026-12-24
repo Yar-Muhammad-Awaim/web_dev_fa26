@@ -160,3 +160,100 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin-bottom: 0.5rem; }
     margin-bottom: 0.75rem;
 }
 
+/* Search, filter and pagination controls */
+.category-strip a {
+    color: #526b50;
+    text-decoration: none;
+}
+.category-strip a:hover {
+    color: #183c29;
+    text-decoration: underline;
+}
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    background: #eeeee2;
+    border: 1px solid #deded2;
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 1.5rem;
+}
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 165px;
+    flex: 1 1 165px;
+}
+.filter-field-search {
+    flex: 2 1 240px;
+}
+.filter-field label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #3e4b42;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+.filter-field input,
+.filter-field select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #cfd3c7;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #293b31;
+    font-size: 0.9rem;
+    font-family: Arial, sans-serif;
+}
+.filter-field input:focus,
+.filter-field select:focus {
+    outline: 2px solid #315c43;
+    outline-offset: 1px;
+}
+.filter-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.filter-actions .button {
+    cursor: pointer;
+    min-height: 39px;
+}
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+.page-link {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #d2d6ca;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #315c43;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+.page-link:hover {
+    background: #eeeee2;
+    color: #183c29;
+}
+.page-link.is-active {
+    background: #315c43;
+    border-color: #315c43;
+    color: #ffffff;
+    font-weight: bold;
+}
+.page-link.is-disabled {
+    color: #9aa298;
+    background: #f5f5ef;
+    border-color: #e4e5dc;
+    cursor: default;
+}
+
+

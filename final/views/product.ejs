@@ -10,7 +10,12 @@
             <div class="col-span-12 md:col-span-7">
                 <p class="eyebrow"><%= product.category.toUpperCase() %> · BOOK CORNER</p>
                 <h1><%= product.name %></h1>
-                <p class="availability <%= product.stock > 0 ? 'availability-in' : 'availability-out' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+                <p class="availability <%= product.stock > 0 ? 'availability-in' : 'availability-out' %>">
+                    <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+                    <% if (product.stock > 0 && product.stock < lowStockLimit) { %>
+                        <span class="stock-badge stock-badge-low" style="margin-left: 0.5rem;">Low stock</span>
+                    <% } %>
+                </p>
                 <p class="product-price">Rs. <%= Number(product.price).toFixed(2) %></p>
                 <p><%= product.description || 'No description available for this title.' %></p>
                 <dl class="book-facts">
