@@ -1,0 +1,11 @@
+<%- include('partials/header', { pageTitle: 'Server Error — Book Corner' }) %>
+    <main class="mx-auto w-full max-w-[1140px] px-3 product-main">
+        <section class="error-panel" aria-labelledby="error-title">
+            <p class="eyebrow">ERROR 500</p>
+            <p class="error-code">500</p>
+            <h1 id="error-title">Something went wrong</h1>
+            <p>We ran into an unexpected problem while loading this page. Please try again shortly.</p>
+            <a class="button inline-block text-center no-underline border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 button-solid bg-[#315c43] border-[#315c43] text-white hover:bg-[#244630]" href="/">&larr; Return to Book Corner</a>
+        </section>
+    </main>
+<%- include('partials/footer') %>

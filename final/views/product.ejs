@@ -1,17 +1,24 @@
-<%- include('partials/header', { pageTitle: 'Pride and Prejudice — Book Corner' }) %>
+<%- include('partials/header', { pageTitle: product.name + ' — Book Corner' }) %>
     <main class="mx-auto w-full max-w-[1140px] px-3 product-main">
-        <nav aria-label="Breadcrumb"><ol class="breadcrumbs flex flex-wrap list-none p-0 gap-2"><li class="crumb"><a href="/">Home</a></li><li class="crumb"><a href="/#books">Books</a></li><li class="crumb" aria-current="page">Pride and Prejudice</li></ol></nav>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumbs flex flex-wrap list-none p-0 gap-2"><li class="crumb"><a href="/">Home</a></li><li class="crumb"><a href="/#books">Books</a></li><li class="crumb" aria-current="page"><%= product.name %></li></ol></nav>
         <article class="grid grid-cols-12 gap-6 lg:gap-12 product-detail">
-            <div class="col-span-12 md:col-span-5"><div class="product-image"><img src="/images/pride-prejudice.jpg" alt="Pride and Prejudice by Jane Austen, book cover" width="300" height="440"></div></div>
+            <div class="col-span-12 md:col-span-5">
+                <div class="product-image">
+                    <img src="<%= product.image || '/images/pride-prejudice.jpg' %>" alt="<%= product.name %> book cover" width="300" height="440">
+                </div>
+            </div>
             <div class="col-span-12 md:col-span-7">
-                <p class="eyebrow">FICTION · CLASSICS</p>
-                <h1>Pride and Prejudice</h1>
-                <p class="availability">In stock</p>
-                <p class="product-price">Rs. 850.00</p>
-                <p>Elizabeth Bennet values her independence and her judgement. When she meets the reserved Mr Darcy, neither makes a good first impression. As their families and friends cross paths, both discover how easily pride and prejudice can get in the way of understanding someone.</p>
-                <dl class="book-facts"><dt>Format</dt><dd>Paperback</dd><dt>Language</dt><dd>English</dd><dt>Category</dt><dd>Fiction</dd></dl>
-                <div class="purchase"><div><label for="quantity" class="quantity-label block mb-2">Quantity</label><input class="rounded border border-[#ced4da] bg-white px-3 py-1.5" type="number" id="quantity" name="quantity" min="1" max="10" value="1"></div><button class="button inline-block text-center no-underline border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 button-solid bg-[#315c43] border-[#315c43] text-white hover:bg-[#244630]" type="button" aria-describedby="cart-note">Add to Cart</button></div>
-                <p class="demo-note" id="cart-note">Viewing product ID: <%= productId %>. Database integration is added in Task 3.</p>
+                <p class="eyebrow"><%= product.category.toUpperCase() %> · BOOK CORNER</p>
+                <h1><%= product.name %></h1>
+                <p class="availability <%= product.stock > 0 ? 'availability-in' : 'availability-out' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+                <p class="product-price">Rs. <%= Number(product.price).toFixed(2) %></p>
+                <p><%= product.description || 'No description available for this title.' %></p>
+                <dl class="book-facts">
+                    <dt>Category</dt><dd><%= product.category %></dd>
+                    <dt>Stock</dt><dd><%= product.stock > 0 ? product.stock + ' available' : 'Out of stock' %></dd>
+                    <dt>Format</dt><dd>Paperback</dd>
+                    <dt>Language</dt><dd>English</dd>
+                </dl>
                 <a class="back-link" href="/#books">&larr; Back to all books</a>
             </div>
         </article>

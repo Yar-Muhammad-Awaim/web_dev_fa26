@@ -1,0 +1,11 @@
+<%- include('partials/header', { pageTitle: (typeof heading !== 'undefined' ? heading : 'Page not found') + ' — Book Corner' }) %>
+    <main class="mx-auto w-full max-w-[1140px] px-3 product-main">
+        <section class="error-panel" aria-labelledby="error-title">
+            <p class="eyebrow">ERROR 404</p>
+            <p class="error-code">404</p>
+            <h1 id="error-title"><%= typeof heading !== 'undefined' ? heading : 'Page not found' %></h1>
+            <p><%= typeof message !== 'undefined' ? message : 'The page you are looking for could not be found on our shelves.' %></p>
+            <a class="button inline-block text-center no-underline border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 button-solid bg-[#315c43] border-[#315c43] text-white hover:bg-[#244630]" href="/">&larr; Back to Book Corner</a>
+        </section>
+    </main>
+<%- include('partials/footer') %>

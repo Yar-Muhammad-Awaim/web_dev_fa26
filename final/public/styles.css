@@ -90,3 +90,73 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin-bottom: 0.5rem; }
 .brand { text-decoration: none; }
 .menu-link { color: #3e4b42; }
 .crumb + .crumb::before { content: "/"; margin-right: 0.5rem; color: #687064; }
+
+/* Storefront extensions (same Book Corner palette & typography) */
+.empty-state,
+.error-panel {
+    background: #ffffff;
+    border: 1px solid #e2e3da;
+    border-radius: 4px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+.error-panel {
+    max-width: 640px;
+    margin: 3rem auto;
+}
+.error-code {
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    color: #315c43;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+.error-panel h1 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+.error-panel p,
+.empty-state p {
+    color: #586257;
+}
+.availability-in {
+    color: #315c43;
+    font-weight: bold;
+}
+.availability-low {
+    color: #8a5a00;
+    font-weight: bold;
+}
+.availability-out {
+    color: #9b2c2c;
+    font-weight: bold;
+}
+.stock-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.04rem;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
+}
+.stock-badge-low {
+    background: #fef3c7;
+    color: #8a5a00;
+    border: 1px solid #e8d08d;
+}
+.stock-badge-out {
+    background: #fde8e8;
+    color: #9b2c2c;
+    border: 1px solid #e7b5b5;
+}
+.book-desc-snippet {
+    color: #586257;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+}
+

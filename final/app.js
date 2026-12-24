@@ -17,6 +17,20 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/', shopRouter);
 
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+    res.status(404).render('404', {
+        heading: 'Page not found',
+        message: 'The page you are looking for could not be found on our shelves.'
+    });
+});
+
+// Four-parameter error-handling middleware (registered last)
+app.use((err, req, res, next) => {
+    console.error('Unhandled server error:', err);
+    res.status(500).render('500');
+});
+
 async function startServer() {
     if (!MONGO_URI) {
         console.error('MongoDB connection failed: MONGO_URI is missing in .env');
