@@ -8,6 +8,8 @@ Run MongoDB locally and use Node.js 22 or newer. From this folder, run `npm ci` 
 
 The server inserts missing seed books from `books.json` and fills in descriptions for existing seed records that lack them. The models in `models.js` handle MongoDB access through Mongoose. Passwords use bcrypt hashes. Login sessions use the Express process's session store and expire after one hour or on restart.
 
+Express starts listening after Mongoose connects, initializes the models, and seeds the catalogue. Press Ctrl+C to stop accepting requests and close the database connection after active requests finish.
+
 | Method and path | Purpose |
 | --- | --- |
 | `GET /api/products` | List the catalogue |

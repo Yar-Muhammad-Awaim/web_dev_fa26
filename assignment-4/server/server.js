@@ -10,6 +10,7 @@ const app = express();
 const port = Number(process.env.PORT || 3000);
 const mongoUrl = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/book_corner";
 const productFields = "-_id -__v";
+app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 app.use(
   session({
@@ -64,7 +65,15 @@ function signIn(req, userId) {
 app.post("/api/auth/register", checkCredentials, async (req, res) => {
   const { email, password } = req.body;
   const passwordHash = await bcrypt.hash(password, 12);
-  const user = await User.create({ email, passwordHash });
+  let user;
+  try {
+    user = await User.create({ email, passwordHash });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ error: "Email already registered." });
+    }
+    throw error;
+  }
   await signIn(req, user._id);
   res.status(201).json({ email });
 });
@@ -128,7 +137,11 @@ app.post("/api/orders", requireLogin, async (req, res) => {
   const books = await Product.find({ id: { $in: [...quantities.keys()] } }, "id title price").lean();
   if (books.length !== quantities.size) return res.status(404).json({ error: "Book not found." });
   // Use the database price for the stored receipt.
-  const lines = books.map(({ id, title, price }) => ({ id, title, price, quantity: quantities.get(id) }));
+  const booksById = new Map(books.map((book) => [book.id, book]));
+  const lines = [...quantities].map(([id, quantity]) => {
+    const { title, price } = booksById.get(id);
+    return { id, title, price, quantity };
+  });
   const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
   const order = await Order.create({
     userId: req.session.userId,
@@ -140,15 +153,14 @@ app.post("/api/orders", requireLogin, async (req, res) => {
 });
 app.use("/api", (req, res) => res.status(404).json({ error: "API route not found." }));
 app.use((err, req, res, next) => {
-  // MongoDB reports 11000 when an email is already in use.
-  if (err.code === 11000) return res.status(409).json({ error: "Email already registered." });
+  if (res.headersSent) return next(err);
   if (err.status === 400) return res.status(400).json({ error: "Invalid JSON." });
   if (err.status === 413) return res.status(413).json({ error: "Request is too large." });
   console.error(err.message);
   res.status(500).json({ error: "Server error." });
 });
 async function start() {
-  await mongoose.connect(mongoUrl);
+  await mongoose.connect(mongoUrl, { serverSelectionTimeoutMS: 5000 });
   await Promise.all([User.init(), Product.init(), Order.init()]);
   const books = require("./books.json");
   await Product.bulkWrite(books.map((book) => ({
@@ -158,9 +170,30 @@ async function start() {
   await Product.bulkWrite(books.map(({ id, description }) => ({
     updateOne: { filter: { id, description: { $exists: false } }, update: { $set: { description } } },
   })));
-  app.listen(port, "127.0.0.1", () => console.log(`http://127.0.0.1:${port}`));
+  const server = app.listen(port, "127.0.0.1");
+  await new Promise((resolve, reject) => {
+    server.once("listening", resolve);
+    server.once("error", reject);
+  });
+  console.log(`Book Corner listening at http://127.0.0.1:${port}`);
+
+  function shutdown() {
+    server.close(async (error) => {
+      try {
+        await mongoose.disconnect();
+        if (error) throw error;
+      } catch (shutdownError) {
+        console.error("Could not shut down cleanly.", shutdownError.message);
+        process.exitCode = 1;
+      }
+    });
+  }
+
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
 }
 start().catch((error) => {
-  console.error(error.message);
-  process.exit(1);
+  console.error("Could not start Book Corner.", error.message);
+  process.exitCode = 1;
+  return mongoose.disconnect();
 });
